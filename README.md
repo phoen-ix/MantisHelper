@@ -26,7 +26,7 @@ The extension requires the following permissions:
 
 **Data collection:** none. Mantis Helper sends nothing to its developer or anyone else. When you choose **Open “…” in Mantis**, the selected number is opened as a link on the Mantis server you configured. See [PRIVACY.md](PRIVACY.md).
 
-## How to Use
+## Quick start
 1. **Install** the extension from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mantis-helper/) (Firefox 142 or later), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/lonfhapelejfelckobbncbdihemjnnjk) or the [Chrome Web Store](https://chromewebstore.google.com/detail/mantis-helper/ooojdplmloiglcdeenklfcjaimcboenp) (Chrome or Edge 99 or later).
 2. **Configure** your Mantis URL: open the extension's options (Firefox: Add-ons and themes, `about:addons` > Mantis Helper > Options; Chrome and Edge: Extensions > Mantis Helper > Extension options) and enter the address of your Mantis installation. If you use the menu entry before configuring it, the options open automatically.
 
@@ -149,4 +149,4 @@ Version 2.0.0 was an unreleased build.
 - Initial release (Manifest V3).
 
 ## License
-See [LICENSE](LICENSE).
+MIT - see [LICENSE](LICENSE).
