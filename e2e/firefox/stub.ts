@@ -48,7 +48,6 @@ export function stubBrowser(customUrl?: string) {
  * made, as a busy browser does; `storageReads` counts the answered ones. Runs
  * after stubBrowser (page.addInitScript, in that order). */
 export function slowStorageReads(ms: number) {
-  const menus = new Set<string>();
   const w = window as any;
   const sync = w.chrome.storage.sync;
   const get = sync.get;

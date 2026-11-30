@@ -147,7 +147,7 @@ test('what is typed before the saved URL has loaded is kept, and Save saves it',
     const sync = chrome.storage.sync;
     const get = sync.get.bind(sync);
     w.storageReads = 0;
-    (sync as any).get = (key: string) =>
+    sync.get = (key: string) =>
       get(key).then(
         (value: unknown) => new Promise((resolve) => setTimeout(() => (w.storageReads++, resolve(value)), 500)),
       );

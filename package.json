@@ -7,11 +7,12 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs && web-ext build -s dist/chrome -a dist -n mantis-helper-chrome-{version}.zip -o && web-ext build -s dist/firefox -a dist -n mantis-helper-firefox-{version}.zip -o",
-    "lint": "eslint --max-warnings 0 . && node scripts/build.mjs && web-ext lint -s dist/firefox --warnings-as-errors",
-    "test": "node --test tests/*.test.mjs",
-    "typecheck": "tsc -p e2e",
+    "lint": "eslint --max-warnings=0 . && node scripts/build.mjs && web-ext lint -s dist/firefox --warnings-as-errors",
+    "lint:fix": "eslint --fix .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "typecheck": "tsc -p e2e",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -19,9 +20,11 @@
     "@types/node": "^26.6.6",
     "@typescript/native": "npm:typescript@~7.0.2",
     "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "globals": "^17.14.0",
     "prettier": "^3.10.1",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
+    "typescript-eslint": "^8.74.0",
     "web-ext": "^10.8.0"
   }
 }

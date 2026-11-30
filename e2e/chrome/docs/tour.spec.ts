@@ -85,7 +85,9 @@ async function optionsPage(customUrl?: string): Promise<Page> {
  * element and a margin of the page around it. */
 async function shoot(page: Page, name: string, opts: { contentOnly?: boolean; around?: Locator } = {}): Promise<void> {
   await page.evaluate(() => document.fonts.ready);
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
   await page.mouse.move(0, 0);
   let clip: { x: number; y: number; width: number; height: number } | undefined;
   if (opts.contentOnly) {
@@ -170,7 +172,9 @@ test('options: contrast, and a window shorter than the form', async () => {
   ).toBeGreaterThanOrEqual(3);
   // The page scrolls; it does not cut off the top of the form.
   await page.setViewportSize({ width: 1280, height: 200 });
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+  });
   expect((await page.locator('#optionsForm').boundingBox())!.y).toBeGreaterThanOrEqual(0);
 });
 

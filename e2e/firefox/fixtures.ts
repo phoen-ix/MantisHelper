@@ -100,9 +100,12 @@ class Rdp {
 }
 
 /** A page of the add-on: its URL, and `evaluate` to run code in it. */
-export type AddonPage = { url: string; evaluate<A, R>(fn: (arg: A) => R, arg?: A): Promise<Awaited<R>> };
+export interface AddonPage {
+  url: string;
+  evaluate<A, R>(fn: (arg: A) => R, arg?: A): Promise<Awaited<R>>;
+}
 
-export type Addon = {
+export interface Addon {
   /** moz-extension:// URL of a file of the add-on. */
   url(file: string): string;
   background: AddonPage;
@@ -113,9 +116,11 @@ export type Addon = {
   tabUrls(): Promise<string[]>;
   /** Errors logged by the add-on's pages. */
   errors(): string[];
-};
+}
 
-type WorkerFixtures = { addonBrowser: { browser: Browser; addon: Addon } };
+interface WorkerFixtures {
+  addonBrowser: { browser: Browser; addon: Addon };
+}
 
 export const test = base.extend<
   {

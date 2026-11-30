@@ -16,7 +16,11 @@ declare function handleMenuClick(info: object, tab: unknown): Promise<void>;
 export const MANTIS = 'https://mantis.example.com/';
 const SOURCE = 'https://intranet.example.com/notes';
 
-type Fixtures = { context: BrowserContext; worker: Worker; extensionId: string };
+interface Fixtures {
+  context: BrowserContext;
+  worker: Worker;
+  extensionId: string;
+}
 
 // The extension as it ships: `node scripts/build.mjs` (scripts/e2e.sh runs it).
 const extensionPath = fileURLToPath(new URL('../../dist/chrome', import.meta.url));
