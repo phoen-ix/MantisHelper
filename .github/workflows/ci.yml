@@ -1,7 +1,8 @@
 name: CI
 
 # Job lint: ESLint, web-ext lint of the Firefox package (the validator
-# addons.mozilla.org runs on upload) and the unit tests of data/mantis.js.
+# addons.mozilla.org runs on upload), the e2e suites' typecheck, Prettier and
+# the unit tests of data/mantis.js.
 # Job build: both store packages (npm run build), as the artifacts
 # mantis-helper-chrome and mantis-helper-firefox.
 # Jobs docs-tour and e2e, per browser: the docs tour (e2e/<browser>/docs/) as a
@@ -34,6 +35,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
 
       - run: npm run lint
+
+      - run: npm run typecheck
+
+      - run: npm run format:check
 
       - run: npm test
 
