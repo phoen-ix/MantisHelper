@@ -10,7 +10,7 @@ const json = (file) => JSON.parse(readFileSync(new URL(file, root), 'utf8'))
 for (const browser of ['chrome', 'firefox']) {
   const out = new URL(`dist/${browser}/`, root)
   rmSync(out, { recursive: true, force: true })
-  for (const p of ['data', 'icons', 'License.md', 'README.md']) cpSync(new URL(p, root), new URL(p, out), { recursive: true })
+  for (const p of ['data', 'icons', 'LICENSE', 'README.md']) cpSync(new URL(p, root), new URL(p, out), { recursive: true })
   const manifest = { ...json('manifest.json'), ...json(`manifest.${browser}.json`) }
   writeFileSync(new URL('manifest.json', out), `${JSON.stringify(manifest, null, 2)}\n`)
 }

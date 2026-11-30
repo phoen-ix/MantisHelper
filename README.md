@@ -149,4 +149,4 @@ Version 2.0.0 was an unreleased build.
 - Initial release (Manifest V3).
 
 ## License
-See [License.md](License.md).
+See [LICENSE](LICENSE).
