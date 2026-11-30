@@ -2,6 +2,9 @@
   "name": "mantis-helper",
   "private": true,
   "license": "MIT",
+  "engines": {
+    "node": ">=26 <29"
+  },
   "scripts": {
     "build": "node scripts/build.mjs && web-ext build -s dist/chrome -a dist -n mantis-helper-chrome-{version}.zip -o && web-ext build -s dist/firefox -a dist -n mantis-helper-firefox-{version}.zip -o",
     "lint": "eslint --max-warnings 0 . && node scripts/build.mjs && web-ext lint -s dist/firefox --warnings-as-errors",
