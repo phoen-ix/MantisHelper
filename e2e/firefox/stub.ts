@@ -12,9 +12,9 @@ export function stubBrowser(customUrl?: string) {
   const w = window as any
   w.createdTabs = []
   w.menuCalls = []
-  w.installed = () => listeners.installed()
-  w.started = () => listeners.started()
-  w.menuClick = (info: object, tab: object) => listeners.menuClicked(info, tab)
+  w.installed = () => listeners.installed!()
+  w.started = () => listeners.started!()
+  w.menuClick = (info: object, tab: object) => listeners.menuClicked!(info, tab)
   w.chrome = {
     storage: {
       sync: {

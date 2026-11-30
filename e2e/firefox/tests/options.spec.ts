@@ -29,7 +29,7 @@ for (const [typed, prefix] of [
   ['https://mantis.example.com/view.php?id=4711', `${MANTIS}view.php?id=`],
   ['http://intranet.example.com/mantis/', 'http://intranet.example.com/mantis/view.php?id='],
   ['https://bugs.example.com/show?p=issue&key=', 'https://bugs.example.com/show?p=issue&key='],
-]) {
+] as const) {
   test(`typing ${typed} previews ${prefix}1234, and Save stores that`, async ({ stubbedPage }) => {
     const page = await stubbedPage('options.html')
     await page.getByLabel('Mantis URL:').fill(typed)

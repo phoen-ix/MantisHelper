@@ -126,7 +126,7 @@ test('what is typed before the saved URL has loaded is kept, and Save saves it',
     const get = sync.get.bind(sync)
     w.storageReads = 0
     ;(sync as any).get = (key: string) =>
-      get(key).then((value) => new Promise((resolve) => setTimeout(() => (w.storageReads++, resolve(value)), 500)))
+      get(key).then((value: unknown) => new Promise((resolve) => setTimeout(() => (w.storageReads++, resolve(value)), 500)))
   })
   await page.goto(`chrome-extension://${extensionId}/data/options.html`)
   await page.getByLabel('Mantis URL:').fill(MANTIS)

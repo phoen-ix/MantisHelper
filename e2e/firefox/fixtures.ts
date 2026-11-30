@@ -42,7 +42,7 @@ class Rdp {
 
   constructor(private socket: net.Socket) {
     socket.on('data', (data) => {
-      this.buffer = Buffer.concat([this.buffer, data])
+      this.buffer = Buffer.concat([this.buffer, data as Buffer])
       for (let colon; (colon = this.buffer.indexOf(':')) >= 0; ) {
         const end = colon + 1 + Number(this.buffer.subarray(0, colon).toString())
         if (this.buffer.length < end) break
@@ -55,14 +55,14 @@ class Rdp {
   private dispatch(packet: Packet): void {
     if (packet.type) this.events.push(packet)
     const i = this.waiting.findIndex((w) => w.match(packet))
-    if (i >= 0) this.waiting.splice(i, 1)[0].resolve(packet)
+    if (i >= 0) this.waiting.splice(i, 1)[0]!.resolve(packet)
     else if (!packet.type) this.backlog.push(packet)
   }
 
   /** The next packet that `match`es, or the latest one that has arrived already. */
   next(match: (p: Packet) => boolean): Promise<Packet> {
     const i = this.backlog.findIndex(match)
-    if (i >= 0) return Promise.resolve(this.backlog.splice(i, 1)[0])
+    if (i >= 0) return Promise.resolve(this.backlog.splice(i, 1)[0]!)
     const found = this.events.findLast(match)
     if (found) return Promise.resolve(found)
     return new Promise((resolve) => this.waiting.push({ match, resolve }))
@@ -184,12 +184,12 @@ export const test = base.extend<{ addon: Addon; context: BrowserContext; stubbed
 
   addon: async ({ addonBrowser: { addon } }, use) => {
     await addon.background.evaluate(() => browser.storage.sync.clear())
-    const tabsBefore = await addon.background.evaluate(() => browser.tabs.query({}).then((tabs) => tabs.map((t) => t.id)))
+    const tabsBefore = await addon.background.evaluate(() => browser.tabs.query({}).then((tabs: any[]) => tabs.map((t) => t.id)))
     const errorsBefore = addon.errors().length
     await use(addon)
     // Tabs the add-on opened outside the test's context (its options page, popups' tabs).
     await addon.background.evaluate(async (keep) => {
-      const tabs = await browser.tabs.query({})
+      const tabs: any[] = await browser.tabs.query({})
       await browser.tabs.remove(tabs.map((t) => t.id!).filter((id) => !keep.includes(id)))
     }, tabsBefore)
     expect(addon.errors().slice(errorsBefore), 'errors in the add-on').toEqual([])
