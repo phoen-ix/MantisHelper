@@ -1,0 +1,4 @@
+# Commits that only reformat or renormalize; git blame skips them (git config blame.ignoreRevsFile .git-blame-ignore-revs)
+
+# chore: renormalize line endings
+bcaf57603df2f0a0f198f50b88f04ff5737f8740
