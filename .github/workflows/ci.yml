@@ -10,7 +10,7 @@ name: CI
 # its results and traces as the `e2e-run-<browser>` artifact when it fails.
 on:
   push:
-    branches: [master]
+    branches: [main]
   pull_request: {}
 
 permissions:

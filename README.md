@@ -48,7 +48,7 @@ Run `npm ci` once (Node 26, as in CI), then:
 
 A release bumps `version` in `manifest.json` (one version for both browsers) and adds its changelog entry, in a commit of its own (`Release x.y.z: …`).
 
-CI (`.github/workflows/ci.yml`) runs the lint and unit tests, builds both packages (artifacts `mantis-helper-chrome` and `mantis-helper-firefox`), and runs the docs tours and the e2e suites in both browsers on every push to `master` and every pull request.
+CI (`.github/workflows/ci.yml`) runs the lint and unit tests, builds both packages (artifacts `mantis-helper-chrome` and `mantis-helper-firefox`), and runs the docs tours and the e2e suites in both browsers on every push to `main` and every pull request.
 
 ## E2E
 Two suites, one per browser, each against its built package (`scripts/e2e.sh` builds first). No server, no Docker.
