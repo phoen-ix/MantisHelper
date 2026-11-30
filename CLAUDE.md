@@ -9,7 +9,7 @@ Mantis. One source tree; README is the overview. This repository merged the form
 
 - `data/` — shared by both browsers: `background.js` (Chrome service worker, Firefox background page),
   `mantis.js` (parsing, unit-tested), `options.*`, `invalid_selection.html`. Call `chrome.*` only
-  (Firefox MV3 has it, with promises). CRLF line endings, like both manifests.
+  (Firefox MV3 has it, with promises).
 - `manifest.json` (shared keys) + `manifest.chrome.json` / `manifest.firefox.json` (top-level keys added
   per browser) → `scripts/build.mjs` → `dist/chrome/`, `dist/firefox/`. One manifest for both does not lint
   clean (web-ext: `background.service_worker` ignored by Firefox).
