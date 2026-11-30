@@ -5,3 +5,13 @@ dist/
 *.pem
 web-ext-artifacts/
 node_modules/
+
+# Secrets, envs, test and coverage output (fleet STANDARDS.md)
+.env
+.venv/
+__pycache__/
+.coverage
+htmlcov/
+coverage/
+test-results/
+playwright-report/
