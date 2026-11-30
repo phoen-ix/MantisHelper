@@ -5,6 +5,10 @@
   "engines": {
     "node": ">=26 <29"
   },
+  "scripts": {
+    "test": "bash ../scripts/e2e.sh firefox && bash ../scripts/e2e.sh chrome",
+    "docs": "bash ../scripts/docs-screenshots.sh"
+  },
   "devDependencies": {
     "@playwright/test": "^1.65.1"
   }
