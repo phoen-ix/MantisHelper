@@ -49,13 +49,14 @@ One source tree for both browsers: `data/` (the scripts call `chrome.*`, which F
 Run `npm ci` once (Node 26, as in CI), then:
 
 - Build: `npm run build` writes `dist/chrome/` and `dist/firefox/` (unpacked) and the store packages `dist/mantis-helper-chrome-<version>.zip` (Chrome Web Store, Edge Add-ons) and `dist/mantis-helper-firefox-<version>.zip` (addons.mozilla.org). `node scripts/build.mjs` alone rebuilds the unpacked ones.
-- Lint: `npm run lint` — ESLint (`eslint.config.mjs`), then `web-ext lint` on `dist/firefox`, the validator addons.mozilla.org runs on upload (warnings fail it, as in CI)
+- Lint: `npm run lint` — ESLint (`eslint.config.mjs`; type-aware for the e2e suites, earlier findings parked in `eslint-suppressions.json`), then `web-ext lint` on `dist/firefox`, the validator addons.mozilla.org runs on upload (warnings fail it, as in CI)
+- Types of the e2e suites: `npm run typecheck`; formatting (Prettier): `npm run format:check`, `npm run format`
 - Unit tests for the selection and URL parsing in `data/mantis.js`: `npm test`
 - Try it out after a build: in Firefox open `about:debugging#/runtime/this-firefox`, click "Load Temporary Add-on…" and select `dist/firefox/manifest.json` (or run `npx web-ext run -s dist/firefox`); in Chrome or Edge open `chrome://extensions` or `edge://extensions`, turn on Developer mode, click "Load unpacked" and select `dist/chrome`.
 
 A release bumps `version` in `manifest.json` (one version for both browsers) and adds its changelog entry, in a commit of its own (`Release x.y.z: …`).
 
-CI (`.github/workflows/ci.yml`) runs the lint and unit tests, builds both packages (artifacts `mantis-helper-chrome` and `mantis-helper-firefox`), and runs the docs tours and the e2e suites in both browsers on every push to `main` and every pull request.
+CI (`.github/workflows/ci.yml`) runs the lint, typecheck, format check and unit tests, builds both packages (artifacts `mantis-helper-chrome` and `mantis-helper-firefox`), and runs the docs tours and the e2e suites in both browsers on every push to `main` and every pull request.
 
 ## E2E
 
