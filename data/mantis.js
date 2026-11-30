@@ -8,16 +8,16 @@ const LEGACY_DEFAULT_URL = 'https://example.com/view.php?id=';
 // it is ambiguous. "#1234" wins over "0001234" (Mantis pads its ids), which
 // wins over any other standalone number.
 function findIssueId(text) {
-  const matches = String(text ?? '').split(/\s+/)
-    .map(word => word.replace(/^[([{<"'„“”‚‘’«»‹›]+|[)\]}>"'„“”‚‘’«»‹›:;,.!?]+$/g, ''))
-    .map(word => /^(#?)0*([1-9]\d{0,9})$/.exec(word))
+  const matches = String(text ?? '')
+    .split(/\s+/)
+    .map((word) => word.replace(/^[([{<"'„“”‚‘’«»‹›]+|[)\]}>"'„“”‚‘’«»‹›:;,.!?]+$/g, ''))
+    .map((word) => /^(#?)0*([1-9]\d{0,9})$/.exec(word))
     .filter(Boolean);
-  const candidates = [
-    matches.filter(match => match[1]),
-    matches.filter(match => match[0].startsWith('0')),
-    matches
-  ].find(group => group.length) || [];
-  const ids = new Set(candidates.map(match => match[2]));
+  const candidates =
+    [matches.filter((match) => match[1]), matches.filter((match) => match[0].startsWith('0')), matches].find(
+      (group) => group.length,
+    ) || [];
+  const ids = new Set(candidates.map((match) => match[2]));
   return ids.size === 1 ? [...ids][0] : null;
 }
 

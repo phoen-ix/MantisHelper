@@ -7,7 +7,7 @@ if (typeof importScripts === 'function') {
 const MENU_ID = 'openInMantis';
 const MENU_PROPERTIES = {
   title: 'Open “%s” in Mantis',
-  contexts: ['selection']
+  contexts: ['selection'],
 };
 
 // The browser keeps the menu across restarts and still has it when onInstalled fires

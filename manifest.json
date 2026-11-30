@@ -3,10 +3,7 @@
   "name": "Mantis Helper",
   "version": "2.1.1",
   "author": "Michael Fiedler",
-  "permissions": [
-    "contextMenus",
-    "storage"
-  ],
+  "permissions": ["contextMenus", "storage"],
   "description": "Select a number on a website and open it in Mantis from the context menu",
   "icons": {
     "16": "icons/icon16.png",

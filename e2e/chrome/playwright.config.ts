@@ -1,4 +1,4 @@
-import { defineConfig } from '@playwright/test'
+import { defineConfig } from '@playwright/test';
 
 /* The e2e suite (./tests, inventory in COVERAGE.md): every test loads the
  * unpacked extension into its own headless Chromium profile (fixtures.ts) and
@@ -27,4 +27,4 @@ export default defineConfig({
     },
     trace: 'retain-on-failure',
   },
-})
+});

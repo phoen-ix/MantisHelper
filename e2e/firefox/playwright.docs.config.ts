@@ -1,6 +1,6 @@
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath } from 'node:url';
 
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test';
 
 /* The docs tour (./docs): screenshots of the extension's own pages, and a
  * render check of every page it shows. Playwright cannot load an extension
@@ -41,4 +41,4 @@ export default defineConfig({
     screenshot: 'off',
     trace: 'off',
   },
-})
+});

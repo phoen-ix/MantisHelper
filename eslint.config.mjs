@@ -1,5 +1,5 @@
-import js from '@eslint/js'
-import globals from 'globals'
+import js from '@eslint/js';
+import globals from 'globals';
 
 export default [
   { ignores: ['dist/', 'e2e/'] },
@@ -13,4 +13,4 @@ export default [
     },
   },
   { files: ['scripts/**/*.mjs', 'tests/**/*.mjs'], languageOptions: { globals: globals.node } },
-]
+];

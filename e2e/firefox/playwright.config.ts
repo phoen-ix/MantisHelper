@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test';
 
 /* The e2e suite (./tests, inventory in COVERAGE.md): the add-on installed into
  * headless Firefox (fixtures.ts), its click handler and the pages it opens, and
@@ -24,4 +24,4 @@ export default defineConfig({
     launchOptions: { env: { ...process.env, LANG: 'en_GB.UTF-8', LANGUAGE: 'en_GB:en', LC_ALL: 'en_GB.UTF-8' } },
     trace: 'retain-on-failure',
   },
-})
+});
