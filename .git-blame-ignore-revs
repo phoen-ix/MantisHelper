@@ -2,3 +2,6 @@
 
 # chore: renormalize line endings
 bcaf57603df2f0a0f198f50b88f04ff5737f8740
+
+# style: format with Prettier (fleet .prettierrc, width 120)
+7393edd16deb08e5a7f9085e4f5ca013283f4bda
