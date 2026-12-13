@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Mantis Helper",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "author": "Michael Fiedler",
   "permissions": ["contextMenus", "storage"],
   "description": "Select a number on a website and open it in Mantis from the context menu",

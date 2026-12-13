@@ -1,10 +1,10 @@
-# Mantis Helper — Firefox, Chrome and Edge Extension
+# Mantis Helper: Firefox, Chrome and Edge Extension
 
 A browser extension for users of the [Mantis](https://www.mantisbt.org/) bug tracker: select an issue number on any web page, right-click, and the issue opens in Mantis. One code base for Firefox, Chrome and Edge.
 
 <img src="docs/screenshots/firefox/options-saved.png" alt="Mantis Helper options page with a saved Mantis URL and the address issue 1234 will open" width="800">
 
-**Status:** current version v2.1.1 ([changelog](#changelog)). More screenshots, in Firefox and Chrome: [the gallery](docs/screenshots/README.md).
+**Status:** current version v2.2.0 ([changelog](#changelog)). More screenshots, in Firefox and Chrome: [the gallery](docs/screenshots/README.md).
 
 Get it from [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mantis-helper/), [Microsoft Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/lonfhapelejfelckobbncbdihemjnnjk) or the [Chrome Web Store](https://chromewebstore.google.com/detail/mantis-helper/ooojdplmloiglcdeenklfcjaimcboenp).
 
@@ -84,7 +84,18 @@ The **Docs screenshots** workflow (manual) runs the same script and uploads the 
 
 ## Changelog
 
-Up to v2.1.1 (Firefox) and v2.0.3 (Chrome and Edge) the two browsers had their own repositories and versions; the next release is one version for both.
+Up to v2.1.1 (Firefox) and v2.0.3 (Chrome and Edge) the two browsers had their own repositories and versions; from v2.2.0 there is one version for all of them.
+
+### v2.2.0 (Firefox, Chrome and Edge)
+
+Changed:
+
+- One background script and one options page for every browser.
+
+Fixed:
+
+- The context menu entry survives a browser restart.
+- An issue opens in a new tab beside the current one, in its tab group.
 
 ### Firefox
 
